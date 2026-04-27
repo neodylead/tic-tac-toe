@@ -1,0 +1,16 @@
+# Compiled
+*.o
+*.exe
+*.out
+
+# Code::Blocks
+*.cbp
+*.layout
+*.depend
+
+# Build dirs
+bin/
+obj/
+build/
+
+*.a
