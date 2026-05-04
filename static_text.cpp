@@ -4,7 +4,7 @@
 
 using namespace genv;
 
-StaticText::StaticText(int x, int y, int sx, int sy, std::string txt)
+StaticText::StaticText(int x, int y, int sx, int sy, std::string txt, int text_size)
     : Widget(x,y,sx,sy)
 {
  s = txt;

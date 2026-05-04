@@ -8,8 +8,9 @@
 class StaticText : public Widget {
 protected:
     std::string s;
+    int text_size;
 public:
-    StaticText(int x, int y, int sx, int sy, std::string txt);
+    StaticText(int x, int y, int sx, int sy, std::string txt, int text_size);
     virtual void draw() ;
     virtual void handle(genv::event ev);
 

@@ -4,6 +4,7 @@
 #include "line_in_text.hpp"
 #include "num_widget.hpp"
 #include "drop_down.hpp"
+#include "button.hpp"
 #include <vector>
 #include <fstream>
 using namespace std;
@@ -44,9 +45,21 @@ void event_loop(vector<Widget*>& widgets) {
 
 int main()
 {
-    gout.open(1000,800);
-    vector<Widget*> w;
+    const int XX = 1920;
+    const int YY = 1080;
 
+    vector<string> size_options = {"15x15", "20x20", "25x25", "30x30"};
+
+    gout.open(XX,YY);
+    vector<Widget*> w;
+    DropDown * dd1 = new DropDown(XX / 2- 125,YY / 2, 250, 50, "Select the size", size_options, false, 0, 2);
+    StaticText * title = new StaticText(XX/2, YY/3, 300, 30, "Tic-Tac-Toe", 80);
+
+    Button * start_button = new Button(XX / 2 - 75, YY/2 - 50, 170, 40, "Press me!", false, 255,0,0);
+
+    w.push_back(dd1);
+    w.push_back(title);
+    w.push_back(start_button);
 
     for (Widget * wg : w) {
         wg->draw();
