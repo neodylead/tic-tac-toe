@@ -1,6 +1,7 @@
 #include "button.hpp"
 #include <iostream>
 #include <string>
+#include <functional>
 
 using namespace genv;
 
@@ -16,7 +17,7 @@ void Button::draw(){
 
 }
 
-void Button::handle(event ev) {
+bool Button::handle(event ev) {
 
     if (ev.type == ev_mouse && ev.button == btn_left) {
 
@@ -24,18 +25,22 @@ void Button::handle(event ev) {
 
             gout << move_to(x,y) << color(255,255,255) << box(size_x,size_y) << move_to(x + size_x / 5, y + size_y / 3) << color(0,0,0) << text(button_text);
 
-            if_pressed = true;
-            std::cout << 1 << std::endl << if_pressed;
+            if_pressed = !if_pressed;
+
+            if (onClick) {
+                    onClick();
+            }
+
+            return true;
 
         }
 
     }
 
-    else {
+    return false;
 
-        if_pressed = false;
-        std::cout << if_pressed << std::endl;
+}
 
-    }
-
+void Button::set_on_click(std::function<void()> f) {
+    onClick = f;
 }

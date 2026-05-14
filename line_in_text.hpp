@@ -7,7 +7,7 @@ protected:
 public:
     LineInText(int x, int y, int sx, int sy);
     virtual void draw() ;
-    virtual void handle(genv::event ev);
+    virtual bool handle(genv::event ev);
     virtual bool is_checked() ;
 
 };

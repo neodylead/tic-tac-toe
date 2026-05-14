@@ -16,7 +16,11 @@ class DropDown : public Widget {
     public:
         DropDown(int x, int y, int sx, int sy, std::string drop_text, std::vector<std::string> options, bool opened, int offset, int visible);
         void draw() override;
-        void handle(genv::event ev) override;
+        bool handle(genv::event ev) override;
+
+        void set_open(bool value);
+
+        bool get_bool();
 
         std::string get_string() const override;
 

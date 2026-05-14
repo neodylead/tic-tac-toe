@@ -40,38 +40,38 @@ void DropDown::draw(){
 
         }
     }
-    else {
 
-        gout << move_to(x, y + size_y) << color(0,0,0) << box(size_x, size_y * options.size());
-
-    }
 
 
 }
 
 
-void DropDown::handle(event ev){
+bool DropDown::handle(event ev){
 
     if (ev.type == ev_mouse && ev.button == btn_left) {
 
-        if (ev.pos_x >= x + size_x - 30 && ev.pos_x <=x + size_x - size_y/5 && ev.pos_y >= y + size_y/ 5 && ev.pos_y <= y + size_y / 5 * 4) {
+        if (ev.pos_x >= x + size_x - 30 && ev.pos_x <=x + size_x && ev.pos_y >= y + size_y/ 5 && ev.pos_y <= y + size_y + (size_y / 5)) {
 
             opened = !opened;
 
+            return true;
         }
 
         for (int i = 1; i <= visible; i++) {
 
             int index = offset + i - 1;
 
-            if (ev.pos_x >= x && ev.pos_x <= x + size_x && ev.pos_y >= y + size_y * i && ev.pos_y <= y + size_y * (i + 1) && opened) {
+            if (ev.pos_x >= x && ev.pos_x <= x + size_x && ev.pos_y >= y + size_y * i  && ev.pos_y <= y + size_y * (i + 1) && opened) {
 
                 opened = false;
                 drop_text = options[index];
+                return true;
 
             }
 
         }
+
+        return false;
 
     }
 
@@ -90,8 +90,20 @@ void DropDown::handle(event ev){
                 offset++;
             }
         }
+
+        return false;
     }
 
+    return false;
+
+}
+
+void DropDown::set_open(bool value) {
+    opened = value;
+}
+
+bool DropDown::get_bool() {
+    return opened;
 }
 
 std::string DropDown::get_string() const {

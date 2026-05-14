@@ -22,7 +22,7 @@ void NumWidget::draw() {
 
 }
 
-void NumWidget::handle(event ev) {
+bool NumWidget::handle(event ev) {
 
     if (ev.type == ev_mouse && ev.button == btn_left) {
 
@@ -37,6 +37,8 @@ void NumWidget::handle(event ev) {
 
                 value--;
             }
+
+            return true;
         }
 
         // jobb gomb
@@ -49,31 +51,41 @@ void NumWidget::handle(event ev) {
                 value++;
 
             }
+
+            return true;
         }
+
+        return false;
     }
 
     if (ev.type == ev_key && active && ev.keycode == key_up) {
 
         if (value < max_val){value++;}
+        return true;
 
     }
 
     if (ev.type == ev_key && active && ev.keycode == key_down) {
 
         if (value > min_val){value--;}
+        return true;
 
     }
 
     if (ev.type == ev_key && active && ev.keycode == key_pgup) {
 
         if (value < max_val - 9){value += 10;}
+        return true;
 
     }
 
     if (ev.type == ev_key && active && ev.keycode == key_pgdn) {
 
         if (value > min_val + 9){value -= 10; }
+        return true;
 
     }
+
+    return false;
 
 }

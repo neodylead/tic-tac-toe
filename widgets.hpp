@@ -15,7 +15,7 @@ public:
     virtual ~Widget() {}
     virtual bool is_selected(int mouse_x, int mouse_y);
     virtual void draw() = 0;
-    virtual void handle(genv::event ev) = 0;
+    virtual bool handle(genv::event ev) = 0;
     //getters
 
     virtual int get_number() const { return 0; }

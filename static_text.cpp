@@ -18,7 +18,7 @@ void StaticText::draw()
 
 }
 
-void StaticText::handle(event ev)
+bool StaticText::handle(event ev)
 {
-
+    return false;
 }

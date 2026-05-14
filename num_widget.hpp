@@ -12,7 +12,7 @@ class NumWidget : public Widget {
     public:
         NumWidget(int x, int y, int sx, int sy, int min_val, int max_val, int start);
         void draw() override;
-        void handle(genv::event ev) override;
+        bool handle(genv::event ev) override;
 
         int get_number() const override { return value; };
 
