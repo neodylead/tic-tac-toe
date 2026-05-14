@@ -1,30 +1,35 @@
 #include "game_master.hpp"
+#include <cstdlib>
+#include <ctime>
 
-GameMaster::GameMaster(int size)
-    : board_size(size),
-      current_player(1),
-      game_over(false),
-      winner(0)
+GameMaster::GameMaster(int size, bool vs_ai) : board_size(size),current_player(1),game_over(false),winner(0), vs_ai(vs_ai)
+
 {
     board.resize(size, std::vector<int>(size, 0));
+    srand(time(0));
 }
 
 bool GameMaster::place(int x, int y)
 {
-    if (game_over) return false;
+    // game already ended
+    if (game_over)
+        return false;
 
+    // outside board
     if (x < 0 || x >= board_size ||
         y < 0 || y >= board_size)
     {
         return false;
     }
 
-    if (board[y][x] != 0) {
+    // occupied cell
+    if (board[y][x] != 0)
         return false;
-    }
 
+    // place piece
     board[y][x] = current_player;
 
+    // win check
     if (check_win(x, y)) {
 
         game_over = true;
@@ -33,6 +38,7 @@ bool GameMaster::place(int x, int y)
         return true;
     }
 
+    // draw check
     if (board_full()) {
 
         game_over = true;
@@ -41,11 +47,31 @@ bool GameMaster::place(int x, int y)
         return true;
     }
 
-    // player switch
-    if (current_player == 1)
-        current_player = 2;
-    else
-        current_player = 1;
+    // PLAYER VS AI
+    if (vs_ai) {
+
+        if (current_player == 1) {
+
+            current_player = 2;
+
+            ai_move();
+        }
+
+        else {
+
+            current_player = 1;
+        }
+    }
+
+    // PLAYER VS PLAYER
+    else {
+
+        if (current_player == 1)
+            current_player = 2;
+
+        else
+            current_player = 1;
+    }
 
     return true;
 }
@@ -118,7 +144,87 @@ bool GameMaster::board_full() const
     return true;
 }
 
+bool GameMaster::try_move(int x, int y, int player)
+{
+    if (board[y][x] != 0)
+        return false;
 
+    board[y][x] = player;
+
+    bool win = check_win(x, y);
+
+    board[y][x] = 0;
+
+    return win;
+}
+
+void GameMaster::ai_move()
+
+
+{
+    std::cout << "AI MOVE" << std::endl;
+    if (game_over)
+        return;
+
+    // try winning move
+    for (int y = 0; y < board_size; y++) {
+
+        for (int x = 0; x < board_size; x++) {
+
+            if (try_move(x, y, 2)) {
+
+                board[y][x] = 2;
+
+                if (check_win(x, y)) {
+                    game_over = true;
+                    winner = 2;
+                }
+
+                current_player = 1;
+
+                return;
+            }
+        }
+    }
+
+    // try blocking move
+    for (int y = 0; y < board_size; y++) {
+
+        for (int x = 0; x < board_size; x++) {
+
+            if (try_move(x, y, 1)) {
+
+                board[y][x] = 2;
+
+                current_player = 1;
+
+                return;
+            }
+        }
+    }
+
+    // random move
+    while (true) {
+
+        int x = rand() % board_size;
+        int y = rand() % board_size;
+
+        if (board[y][x] == 0) {
+
+            board[y][x] = 2;
+
+            if (check_win(x, y)) {
+
+                game_over = true;
+                winner = 2;
+            }
+
+            current_player = 1;
+
+            return;
+        }
+    }
+}
 
 int GameMaster::get(int x, int y) const
 {

@@ -13,7 +13,7 @@ public:
     StaticText(int x, int y, int sx, int sy, std::string txt, int text_size);
     virtual void draw() ;
     virtual bool handle(genv::event ev);
-
+    void set_text(std::string new_text);
 
 };
 

@@ -22,3 +22,8 @@ bool StaticText::handle(event ev)
 {
     return false;
 }
+
+void StaticText::set_text(std::string new_text)
+{
+    s = new_text;
+}

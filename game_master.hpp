@@ -25,7 +25,7 @@ class GameMaster {
 
 
     public:
-        GameMaster(int board_size);
+        GameMaster(int board_size, bool vs_ai);
 
         bool place(int x, int y);
 
@@ -47,6 +47,10 @@ class GameMaster {
         );
 
         bool board_full() const;
+
+        void ai_move();
+
+        bool try_move(int x, int y, int player);
 
 
 };
